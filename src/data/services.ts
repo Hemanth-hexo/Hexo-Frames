@@ -21,8 +21,8 @@ export interface Unit {
   rate: number;
   /** "photo", "reel"… — shown as "₹100 / photo". Omit for a flat charge. */
   per?: string;
-  /** A flat yes/no charge (like travel) instead of a quantity. */
-  flat?: boolean;
+  /** Charged once on every booking (e.g. travel within Bengaluru) — not a quantity the client picks. */
+  required?: boolean;
 }
 
 export interface Tier {
@@ -62,7 +62,13 @@ export const services: Service[] = [
         { id: "photo-camera", label: "Photography, camera", note: "Editing included", rate: 100, per: "photo" },
         { id: "photo-phone", label: "Photography, phone", note: "Shot on phone", rate: 45, per: "photo" },
         { id: "reel", label: "Reel", note: "Made as per your requirements", rate: 500, per: "reel" },
-        { id: "travel", label: "Travel", note: "Travel charges", rate: 900, flat: true },
+        {
+          id: "travel",
+          label: "Travel (within Bengaluru)",
+          note: "Added to every booking · outside Bengaluru quoted separately",
+          rate: 900,
+          required: true,
+        },
       ],
     },
   },
@@ -141,7 +147,7 @@ export const formatRange = (min: number, max?: number) => (max && max > min ? `$
 export function startingPrice(service: Service): string {
   const p = service.pricing;
   if (p.kind === "units") {
-    const cheapest = p.units.filter((u) => !u.flat).sort((a, b) => a.rate - b.rate)[0];
+    const cheapest = p.units.filter((u) => !u.required).sort((a, b) => a.rate - b.rate)[0];
     return cheapest ? `from ${formatINR(cheapest.rate)} / ${cheapest.per}` : "Quote on request";
   }
   if (p.kind === "tiers") return `from ${formatINR(Math.min(...p.tiers.map((t) => t.min)))}`;
@@ -149,7 +155,7 @@ export function startingPrice(service: Service): string {
 }
 
 export interface QuoteSelection {
-  /** units pricing: unit id → quantity (flat units: 1 = yes). */
+  /** units pricing: unit id → quantity. Required units are added automatically. */
   quantities?: Record<string, number>;
   /** tiers pricing: the chosen tier. */
   tierId?: string;
@@ -173,12 +179,15 @@ export function estimateQuote(serviceId: string, selection: QuoteSelection) {
   let lines: QuoteLine[] = [];
 
   if (p.kind === "units") {
-    lines = p.units.flatMap((u) => {
-      const raw = Number(selection.quantities?.[u.id]) || 0;
-      const qty = u.flat ? (raw > 0 ? 1 : 0) : Math.min(Math.max(Math.floor(raw), 0), 10000);
-      if (qty === 0) return [];
-      return [{ label: u.flat ? u.label : `${u.label} × ${qty}`, amount: qty * u.rate }];
-    });
+    const items = p.units
+      .filter((u) => !u.required)
+      .flatMap((u) => {
+        const qty = Math.min(Math.max(Math.floor(Number(selection.quantities?.[u.id]) || 0), 0), 10000);
+        return qty === 0 ? [] : [{ label: `${u.label} × ${qty}`, amount: qty * u.rate }];
+      });
+    // Fixed charges (travel) only apply once something is actually being booked.
+    const fixed = items.length > 0 ? p.units.filter((u) => u.required).map((u) => ({ label: u.label, amount: u.rate })) : [];
+    lines = [...items, ...fixed];
   } else if (p.kind === "tiers") {
     const tier = p.tiers.find((t) => t.id === selection.tierId) ?? p.tiers[0];
     lines = [{ label: `${service.title} — ${tier.label}`, amount: tier.min, max: tier.max }];

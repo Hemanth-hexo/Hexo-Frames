@@ -55,7 +55,7 @@
     "photos": [
       {
         "id": "food-1",
-        "src": "/assets/food-1.jpg",
+        "src": "/assets/hermitage-curry-naan.jpg",
         "title": "Curry & Tandoor Breads",
         "location": "Hermitage",
         "camera": "",
@@ -64,7 +64,7 @@
       },
       {
         "id": "food-2",
-        "src": "/assets/food-2.jpg",
+        "src": "/assets/hermitage-platter-top.jpg",
         "title": "Tandoori Platter, Top Down",
         "location": "Hermitage",
         "camera": "",
@@ -73,7 +73,7 @@
       },
       {
         "id": "food-3",
-        "src": "/assets/food-3.jpg",
+        "src": "/assets/hermitage-platter.jpg",
         "title": "Tandoori Platter",
         "location": "Hermitage",
         "camera": "",
@@ -82,7 +82,7 @@
       },
       {
         "id": "food-4",
-        "src": "/assets/food-4.jpg",
+        "src": "/assets/hermitage-paneer-tikka.jpg",
         "title": "Paneer Tikka",
         "location": "Hermitage",
         "camera": "",
@@ -91,7 +91,7 @@
       },
       {
         "id": "food-5",
-        "src": "/assets/food-5.jpg",
+        "src": "/assets/hermitage-entrance.jpg",
         "title": "The Front Door",
         "location": "Hermitage",
         "camera": "",
@@ -100,7 +100,7 @@
       },
       {
         "id": "food-6",
-        "src": "/assets/food-6.jpg",
+        "src": "/assets/hermitage-shelf.jpg",
         "title": "Shelf of Old Things",
         "location": "Hermitage",
         "camera": "",
@@ -109,7 +109,7 @@
       },
       {
         "id": "food-7",
-        "src": "/assets/food-7.jpg",
+        "src": "/assets/cafe-spiced-rim.jpg",
         "title": "Spiced Rim",
         "location": "Café shoot",
         "camera": "",
@@ -118,7 +118,7 @@
       },
       {
         "id": "food-8",
-        "src": "/assets/food-8.jpg",
+        "src": "/assets/cafe-layers-zest.jpg",
         "title": "Layers & Zest",
         "location": "Café shoot",
         "camera": "",
@@ -127,7 +127,7 @@
       },
       {
         "id": "food-9",
-        "src": "/assets/food-9.jpg",
+        "src": "/assets/cafe-affogato.jpg",
         "title": "Affogato",
         "location": "Café shoot",
         "camera": "",
@@ -136,7 +136,7 @@
       },
       {
         "id": "food-10",
-        "src": "/assets/food-10.jpg",
+        "src": "/assets/cafe-iced-latte.jpg",
         "title": "Iced Latte",
         "location": "Café shoot",
         "camera": "",

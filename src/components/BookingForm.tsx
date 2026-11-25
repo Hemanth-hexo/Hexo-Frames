@@ -201,16 +201,10 @@ export default function BookingForm({
                         {u.per && ` / ${u.per}`}
                       </span>
                     </div>
-                    {u.flat ? (
-                      <label className="flex items-center gap-2 font-mono text-xs cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={qty > 0}
-                          onChange={(e) => setQty(u.id, e.target.checked ? 1 : 0)}
-                          className="accent-magenta w-4 h-4"
-                        />
-                        Needed
-                      </label>
+                    {u.required ? (
+                      <span className="font-mono text-[0.65rem] uppercase tracking-widest text-amber border border-amber/40 px-2.5 py-1.5 whitespace-nowrap">
+                        Included
+                      </span>
                     ) : (
                       <div className="flex items-center">
                         <button
@@ -377,7 +371,12 @@ export default function BookingForm({
           </ul>
         )}
         {pricing?.kind === "units" && estimate?.lines.length === 0 && (
-          <p className="mt-5 font-mono text-xs text-muted">Add photos or reels to see your total.</p>
+          <p className="mt-5 font-mono text-xs text-muted">
+            Add photos or reels to see your total.
+            {pricing.units
+              .filter((u) => u.required)
+              .map((u) => ` ${u.label}, ${formatINR(u.rate)}, is added to every booking.`)}
+          </p>
         )}
         <div className="mt-5 pt-5 border-t border-fg/15 flex justify-between items-end gap-4">
           <span className="font-mono text-xs uppercase tracking-widest text-muted">Total</span>
