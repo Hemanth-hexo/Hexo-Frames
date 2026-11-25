@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { getTransporter, inboxAddress, isValidEmail } from "@/lib/mailer";
 
 export async function POST(request: NextRequest) {
   const { name, email, message, company } = (await request.json()) as {
@@ -17,24 +17,14 @@ export async function POST(request: NextRequest) {
   if (!name?.trim() || !email?.trim() || !message?.trim()) {
     return NextResponse.json({ error: "Name, email, and message are required" }, { status: 400 });
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!isValidEmail(email)) {
     return NextResponse.json({ error: "That doesn't look like a valid email" }, { status: 400 });
   }
 
-  const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST || "smtp.gmail.com",
-    port: Number(process.env.SMTP_PORT || 465),
-    secure: true,
-    auth: {
-      user: process.env.GMAIL_USER,
-      pass: process.env.GMAIL_APP_PASSWORD,
-    },
-  });
-
   try {
-    await transporter.sendMail({
+    await getTransporter().sendMail({
       from: `"HexoFrames Contact Form" <${process.env.GMAIL_USER}>`,
-      to: process.env.CONTACT_TO_EMAIL || process.env.GMAIL_USER,
+      to: inboxAddress(),
       replyTo: email,
       subject: `New inquiry from ${name}`,
       text: `From: ${name} <${email}>\n\n${message}`,

@@ -14,7 +14,7 @@ export interface WorldCategory {
   id: string;
   name: string;
   positionX: number;
-  iconType: 'about' | 'nature' | 'cars' | 'wildlife' | 'concert' | 'street' | 'contact';
+  iconType: 'about' | 'nature' | 'cars' | 'wildlife' | 'concert' | 'food' | 'street' | 'contact';
   title: string;
   subtitle: string;
   photos: PhotoItem[];

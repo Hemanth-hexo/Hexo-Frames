@@ -46,6 +46,106 @@
     ]
   },
   {
+    "id": "food",
+    "name": "03 / Food & Cafés",
+    "positionX": 0,
+    "iconType": "food",
+    "title": "FOOD & CAFÉS",
+    "subtitle": "Plates, pours & the spaces they're served in",
+    "photos": [
+      {
+        "id": "food-1",
+        "src": "/assets/food-1.jpg",
+        "title": "Curry & Tandoor Breads",
+        "location": "Hermitage",
+        "camera": "",
+        "settings": "",
+        "description": "A spoonful lifted from a rich, creamy curry beside a basket of charred naan, on the restaurant's maroon linen."
+      },
+      {
+        "id": "food-2",
+        "src": "/assets/food-2.jpg",
+        "title": "Tandoori Platter, Top Down",
+        "location": "Hermitage",
+        "camera": "",
+        "settings": "",
+        "description": "Paneer tikka, kebabs and seekh rolls laid out on a blue ceramic platter, shot flat from above with salad, chutney and ceramic shakers."
+      },
+      {
+        "id": "food-3",
+        "src": "/assets/food-3.jpg",
+        "title": "Tandoori Platter",
+        "location": "Hermitage",
+        "camera": "",
+        "settings": "",
+        "description": "The same platter from table height — charred paneer up front, kebabs and greens behind, the embroidered napkin in frame."
+      },
+      {
+        "id": "food-4",
+        "src": "/assets/food-4.jpg",
+        "title": "Paneer Tikka",
+        "location": "Hermitage",
+        "camera": "",
+        "settings": "",
+        "description": "Blackened paneer tikka stacked on a teal plate with onion rings, slaw and a bowl of chutney."
+      },
+      {
+        "id": "food-5",
+        "src": "/assets/food-5.jpg",
+        "title": "The Front Door",
+        "location": "Hermitage",
+        "camera": "",
+        "settings": "",
+        "description": "The red-framed entrance and checkerboard porch, framed through potted palms and the outdoor seating."
+      },
+      {
+        "id": "food-6",
+        "src": "/assets/food-6.jpg",
+        "title": "Shelf of Old Things",
+        "location": "Hermitage",
+        "camera": "",
+        "settings": "",
+        "description": "A typewriter, a vintage radio, a model car and old books — the props that give the dining room its character."
+      },
+      {
+        "id": "food-7",
+        "src": "/assets/food-7.jpg",
+        "title": "Spiced Rim",
+        "location": "Café shoot",
+        "camera": "",
+        "settings": "",
+        "description": "A layered iced drink with a chilli-salt rim, set against the warm curved lights of the dining room."
+      },
+      {
+        "id": "food-8",
+        "src": "/assets/food-8.jpg",
+        "title": "Layers & Zest",
+        "location": "Café shoot",
+        "camera": "",
+        "settings": "",
+        "description": "A dark berry base under a thick cream layer, finished with orange zest in a fluted glass."
+      },
+      {
+        "id": "food-9",
+        "src": "/assets/food-9.jpg",
+        "title": "Affogato",
+        "location": "Café shoot",
+        "camera": "",
+        "settings": "",
+        "description": "A cocoa-dusted scoop in a cut-glass coupe, with the espresso waiting in a small ceramic jug."
+      },
+      {
+        "id": "food-10",
+        "src": "/assets/food-10.jpg",
+        "title": "Iced Latte",
+        "location": "Café shoot",
+        "camera": "",
+        "settings": "",
+        "description": "Espresso settling over milk in a tall glass, shot from above on a white marble table."
+      }
+    ]
+  },
+  {
     "id": "cars",
     "name": "03 / Automotive Heritage",
     "positionX": 2200,
@@ -106,6 +206,15 @@
         "camera": "Sony a6400",
         "settings": "f/2.8 · 1/400s · ISO 320",
         "description": "Close-up of classic automotive craftsmanship and original bodywork."
+      },
+      {
+        "id": "auto-w124",
+        "src": "/assets/auto-w124.jpg",
+        "title": "Black W124",
+        "location": "Karnataka",
+        "camera": "",
+        "settings": "",
+        "description": "A black Mercedes-Benz W124 saloon parked on herringbone brick in warm afternoon light."
       }
     ]
   },

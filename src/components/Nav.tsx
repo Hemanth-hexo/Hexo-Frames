@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 
 const LINKS = [
   { href: "/#work", label: "Work" },
+  { href: "/#services", label: "Services" },
+  { href: "/#process", label: "Process" },
   { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ];
@@ -23,7 +25,7 @@ export default function Nav() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden sm:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-7">
           {onHome ? (
             LINKS.map((link) => (
               <a key={link.href} href={link.href} className="font-mono text-xs uppercase tracking-widest text-muted hover:text-cyan transition-colors">
@@ -35,18 +37,21 @@ export default function Nav() {
               ← Home
             </Link>
           )}
+          <Link href="/gallery" className="font-mono text-xs uppercase tracking-widest text-muted hover:text-cyan transition-colors">
+            Gallery
+          </Link>
           <Link
-            href="/gallery"
+            href="/book"
             className="font-mono text-xs uppercase tracking-widest px-4 py-2 bg-magenta text-bg font-bold hover:bg-cyan transition-colors"
           >
-            View Work
+            Book a shoot
           </Link>
         </nav>
 
         {/* Mobile toggle */}
         <button
           onClick={() => setMenuOpen((v) => !v)}
-          className="sm:hidden font-mono text-xs uppercase tracking-widest px-3 py-2 border border-fg/30 text-fg"
+          className="md:hidden font-mono text-xs uppercase tracking-widest px-3 py-2 border border-fg/30 text-fg"
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
         >
@@ -56,7 +61,7 @@ export default function Nav() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <nav className="sm:hidden border-t border-fg/10 px-6 py-6 flex flex-col gap-5 bg-bg">
+        <nav className="md:hidden border-t border-fg/10 px-6 py-6 flex flex-col gap-5 bg-bg">
           {onHome ? (
             LINKS.map((link) => (
               <a
@@ -73,12 +78,15 @@ export default function Nav() {
               ← Home
             </Link>
           )}
+          <Link href="/gallery" onClick={() => setMenuOpen(false)} className="font-mono text-sm uppercase tracking-widest text-fg">
+            Gallery
+          </Link>
           <Link
-            href="/gallery"
+            href="/book"
             onClick={() => setMenuOpen(false)}
             className="font-mono text-sm uppercase tracking-widest px-4 py-2.5 bg-magenta text-bg font-bold text-center"
           >
-            View Work
+            Book a shoot
           </Link>
         </nav>
       )}

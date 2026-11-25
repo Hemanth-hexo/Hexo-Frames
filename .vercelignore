@@ -1,0 +1,12 @@
+# Never upload secrets — set them in the Vercel dashboard instead.
+.env
+.env.*
+!.env.example
+
+# Camera originals and old material: not part of the site, and huge.
+*.ARW
+*.arw
+originals/
+_archive/
+legacy-static-site/
+.venv/

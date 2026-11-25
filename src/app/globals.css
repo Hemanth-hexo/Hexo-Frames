@@ -67,3 +67,11 @@ body {
   html { scroll-behavior: auto; }
   .animate-fadeIn, .animate-riseIn { animation: none; }
 }
+
+/* Invoice printing (admin → Invoices → Print / Save PDF): white page, only
+   the invoice itself, and keep the dark "balance due" bar's fill. */
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .invoice-paper { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

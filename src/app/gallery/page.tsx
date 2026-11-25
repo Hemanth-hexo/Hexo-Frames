@@ -6,6 +6,7 @@ import Image from "next/image";
 import Nav from "@/components/Nav";
 import ContactForm from "@/components/ContactForm";
 import { worldCategories, PhotoItem, WorldCategory } from "@/data/categories";
+import { INSTAGRAM_DM_URL, INSTAGRAM_HANDLE } from "@/data/services";
 
 function LazySection({ children }: { children: React.ReactNode }) {
   const [isNearViewport, setIsNearViewport] = useState(false);
@@ -183,16 +184,22 @@ function GalleryContent() {
               </span>
               <h3 className="font-sans font-semibold text-xl mt-1">{selectedPhoto.photo.title}</h3>
               <p className="font-sans text-sm text-fg/70 mt-2 leading-relaxed">{selectedPhoto.photo.description}</p>
-              <div className="flex gap-6 font-mono text-xs border-t border-fg/10 mt-4 pt-4">
-                <div>
-                  <span className="text-muted block text-[0.6rem] uppercase tracking-widest">Camera</span>
-                  <span className="font-bold text-cyan">{selectedPhoto.photo.camera}</span>
+              {(selectedPhoto.photo.camera || selectedPhoto.photo.settings) && (
+                <div className="flex gap-6 font-mono text-xs border-t border-fg/10 mt-4 pt-4">
+                  {selectedPhoto.photo.camera && (
+                    <div>
+                      <span className="text-muted block text-[0.6rem] uppercase tracking-widest">Camera</span>
+                      <span className="font-bold text-cyan">{selectedPhoto.photo.camera}</span>
+                    </div>
+                  )}
+                  {selectedPhoto.photo.settings && (
+                    <div>
+                      <span className="text-muted block text-[0.6rem] uppercase tracking-widest">Settings</span>
+                      <span className="font-bold text-cyan">{selectedPhoto.photo.settings}</span>
+                    </div>
+                  )}
                 </div>
-                <div>
-                  <span className="text-muted block text-[0.6rem] uppercase tracking-widest">Settings</span>
-                  <span className="font-bold text-cyan">{selectedPhoto.photo.settings}</span>
-                </div>
-              </div>
+              )}
             </div>
           </div>
         </div>
@@ -211,12 +218,12 @@ function GalleryContent() {
                 hemanthsarode1@gmail.com
               </a>
               <a
-                href="https://instagram.com/hexo_frames"
+                href={INSTAGRAM_DM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="border-b border-cyan/40 hover:border-cyan hover:text-cyan pb-1.5 transition-colors w-fit"
               >
-                @hexo_frames ↗
+                DM @{INSTAGRAM_HANDLE} on Instagram ↗
               </a>
             </div>
           </div>

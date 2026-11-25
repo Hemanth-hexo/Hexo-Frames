@@ -2,7 +2,7 @@
 
 Portfolio site for Hemanth Sarode — photographer & videographer, Bengaluru, India. Wildlife, automotive heritage, live music/DJ, and street work, shot on a Sony α6400.
 
-Live at [hexoframes.netlify.app](https://hexoframes.netlify.app) (or your custom domain, if you've set one up in Netlify).
+Live at [hexoframes.vercel.app](https://hexoframes.vercel.app) (Vercel project `hexoframes`). The old Netlify site, [hexoframes.netlify.app](https://hexoframes.netlify.app), still deploys from the same repo until it's switched off.
 
 ## Stack
 
@@ -20,7 +20,7 @@ All content lives in one file: [`src/data/categories.ts`](./src/data/categories.
 
 ### Image sizing — why this matters
 
-`public/` is what actually gets deployed and downloaded by every visitor. Camera originals from the α6400 are typically 15–30MB each; at that size a handful of photos would blow past Netlify's free-tier bandwidth fast. Before adding any photo:
+`public/` is what actually gets deployed and downloaded by every visitor. Camera originals from the α6400 are typically 15–30MB each; at that size a handful of photos would blow past the host's free-tier bandwidth fast. Before adding any photo:
 
 ```bash
 sips -Z 1400 -s formatOptions 75 your-photo.jpg --out public/assets/your-photo.jpg
@@ -39,7 +39,9 @@ Opens at `http://localhost:3000`.
 
 ## Deployment
 
-Connected to Netlify via this GitHub repo — every push to `main` deploys automatically. No manual build-and-drag-drop step anymore.
+Connected to Vercel (and, for now, Netlify) via this GitHub repo — every push to `main` deploys automatically.
+
+Secrets (admin password, Gmail app password, GitHub token…) live in the Vercel dashboard under Settings → Environment Variables, never in the repo. `.vercelignore` keeps `.env*`, RAW originals and old folders out of CLI deploys.
 
 ```bash
 git add -A
@@ -47,7 +49,7 @@ git commit -m "..."
 git push
 ```
 
-That's it — Netlify picks up the push and rebuilds within a couple of minutes.
+That's it — Vercel picks up the push and rebuilds within a couple of minutes.
 
 ## Project structure
 
@@ -62,8 +64,9 @@ src/
   components/
     Nav.tsx              Shared nav bar (desktop + mobile menu)
   data/
-    categories.ts        All photo content — the only file you need to
-                          touch to add, edit, or reorder photos
+    photos.json          All photo content (categories + photos)
+    services.ts          Services, rates, process steps, Instagram handle —
+                          drives the homepage pricing, /book and invoices
 public/
   assets/                Web-sized photos actually served to visitors
   ads.txt                 AdSense verification — must live here to be

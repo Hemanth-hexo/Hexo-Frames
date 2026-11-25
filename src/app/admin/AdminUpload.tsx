@@ -54,7 +54,7 @@ export default function AdminUpload({ categories }: { categories: CategoryOption
       const body = await res.json();
       if (!res.ok) throw new Error(body.error || "Upload failed");
 
-      setMessage({ type: "ok", text: "Committed — Netlify will rebuild the site in a couple of minutes." });
+      setMessage({ type: "ok", text: "Committed — the site will rebuild in a couple of minutes." });
       resetForm();
     } catch (err) {
       setMessage({ type: "error", text: err instanceof Error ? err.message : "Upload failed" });

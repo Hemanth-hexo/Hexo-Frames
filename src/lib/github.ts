@@ -2,7 +2,7 @@
  * Minimal wrapper around GitHub's Contents API — this is the entire
  * "backend" for the admin upload feature. There's no database: the admin
  * panel commits a resized image + an updated photos.json straight to the
- * repo, and Netlify's existing git-linked auto-deploy picks it up from
+ * repo, and the host's git-linked auto-deploy (Vercel) picks it up from
  * there, the same as any commit pushed from a terminal.
  */
 
