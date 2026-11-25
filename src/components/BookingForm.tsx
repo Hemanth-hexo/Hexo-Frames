@@ -88,7 +88,11 @@ export default function BookingForm({
     } catch {
       // Clipboard can be blocked (permissions, insecure origin) — the DM link still opens.
     }
-    window.open(INSTAGRAM_DM_URL, "_blank", "noopener,noreferrer");
+    // `?text=` pre-fills the DM box in the Instagram app where it's supported.
+    // Meta doesn't document it, so the clipboard copy above stays as the
+    // fallback — if the box opens empty, the client just pastes.
+    const prefilled = `${INSTAGRAM_DM_URL}?text=${encodeURIComponent(dmMessage.slice(0, 700))}`;
+    window.open(prefilled, "_blank", "noopener,noreferrer");
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -134,7 +138,7 @@ export default function BookingForm({
           </p>
         )}
         <div className="mt-8 border-t border-fg/10 pt-6">
-          <p className="text-fg/60 text-sm mb-4">Want a faster reply? Follow up on Instagram — your details are copied, just paste them in the chat.</p>
+          <p className="text-fg/60 text-sm mb-4">Want a faster reply? Follow up on Instagram — your details open ready to send in the chat (and are copied, in case the box is empty).</p>
           <button
             type="button"
             onClick={followUpOnInstagram}
@@ -142,7 +146,7 @@ export default function BookingForm({
           >
             Follow up on Instagram ↗
           </button>
-          {copied && <p className="font-mono text-xs text-cyan mt-3">Copied — paste it into the DM.</p>}
+          {copied && <p className="font-mono text-xs text-cyan mt-3">If the message box is empty, just paste — it&rsquo;s copied.</p>}
         </div>
       </div>
     );
@@ -409,7 +413,7 @@ export default function BookingForm({
           Or send it on Instagram ↗
         </button>
         <p className="font-mono text-[0.65rem] text-muted mt-3 text-center">
-          {copied ? "Details copied — paste them into the DM." : `Copies your details and opens a DM to @${INSTAGRAM_HANDLE}`}
+          {copied ? "If the message box is empty, just paste — your details are copied." : `Opens a DM to @${INSTAGRAM_HANDLE} with your details filled in`}
         </p>
       </aside>
     </form>
