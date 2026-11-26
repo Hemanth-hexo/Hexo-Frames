@@ -193,11 +193,11 @@ export default function InvoiceMaker() {
           </label>
           <label>
             <span className={label}>Issued</span>
-            <input type="date" className={`${field} [color-scheme:dark]`} value={inv.issueDate} onChange={(e) => set("issueDate", e.target.value)} />
+            <input type="date" className={`${field}`} value={inv.issueDate} onChange={(e) => set("issueDate", e.target.value)} />
           </label>
           <label>
             <span className={label}>Due</span>
-            <input type="date" className={`${field} [color-scheme:dark]`} value={inv.dueDate} onChange={(e) => set("dueDate", e.target.value)} />
+            <input type="date" className={`${field}`} value={inv.dueDate} onChange={(e) => set("dueDate", e.target.value)} />
           </label>
         </section>
 

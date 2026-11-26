@@ -41,7 +41,7 @@ export default function HomePage() {
       <Nav />
 
       {/* Hero */}
-      <section className="relative h-[100svh] min-h-[600px] w-full overflow-hidden">
+      <section className="theme-dark relative h-[100svh] min-h-[600px] w-full overflow-hidden bg-bg">
         <Image src={heroPhoto.src} alt={heroPhoto.title} fill priority sizes="100vw" className="object-cover object-center" />
         <div className="absolute inset-0 bg-gradient-to-t from-bg from-10% via-bg/50 via-40% to-transparent" />
 

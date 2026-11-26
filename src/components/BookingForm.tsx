@@ -299,7 +299,7 @@ export default function BookingForm({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
             <label>
               <span className={labelClass}>Shoot date (if known)</span>
-              <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={`${inputClass} [color-scheme:dark]`} />
+              <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={`${inputClass}`} />
             </label>
             <label>
               <span className={labelClass}>Time / duration</span>

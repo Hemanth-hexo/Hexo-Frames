@@ -24,6 +24,43 @@
    rules regardless of specificity — so a rule this broad silently zeroed
    out every padding utility (px-, py-, p-) on the entire site. */
 
+/* Light theme — follows the device setting (iOS/Android/macOS/Windows light
+   mode). Every utility (bg-bg, text-fg/70, border-fg/10, text-cyan…) reads
+   these variables, so redefining them here re-themes the whole site. The
+   accents are darker than in dark mode so text in them stays readable on a
+   light background. This block is unlayered, so it beats Tailwind's
+   @theme defaults. */
+:root {
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --color-bg: #F6F4EF;
+    --color-bg-raised: #EBE8E1;
+    --color-fg: #141418;
+    --color-muted: #5C5A64;
+    --color-magenta: #CC1468;
+    --color-cyan: #00718A;
+    --color-amber: #9A5C00;
+  }
+}
+
+/* Sections that sit on a full-bleed photo (the homepage hero) keep the dark
+   palette in both themes — light text over a dark fade reads better on a
+   photo than dark text over a washed-out one. */
+.theme-dark {
+  color-scheme: dark;
+  --color-bg: #0A0A0D;
+  --color-bg-raised: #17171C;
+  --color-fg: #F6F4EF;
+  --color-muted: #9C9AA3;
+  --color-magenta: #FF2E88;
+  --color-cyan: #00E0FF;
+  --color-amber: #FFC130;
+}
+
 html {
   font-size: 16px;
   background-color: var(--color-bg);

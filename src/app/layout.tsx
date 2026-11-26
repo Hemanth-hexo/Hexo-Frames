@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Mono, Inter, Anton } from "next/font/google";
 import "./globals.css";
 
@@ -26,6 +26,15 @@ const anton = Anton({
   variable: "--font-display",
   display: "swap",
 });
+
+// Colours the phone browser's address bar to match the light/dark theme.
+export const viewport: Viewport = {
+  colorScheme: "dark light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F6F4EF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0A0D" },
+  ],
+};
 
 export const metadata: Metadata = {
   title: "HexoFrames — Hemanth Sarode, Photographer & Videographer",
