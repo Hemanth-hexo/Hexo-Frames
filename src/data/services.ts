@@ -165,6 +165,10 @@ export interface QuoteLine {
   label: string;
   amount: number;
   max?: number;
+  /** For invoices: the item name, quantity and unit rate behind `amount`. */
+  item: string;
+  qty: number;
+  rate: number;
 }
 
 /**
@@ -183,14 +187,15 @@ export function estimateQuote(serviceId: string, selection: QuoteSelection) {
       .filter((u) => !u.required)
       .flatMap((u) => {
         const qty = Math.min(Math.max(Math.floor(Number(selection.quantities?.[u.id]) || 0), 0), 10000);
-        return qty === 0 ? [] : [{ label: `${u.label} × ${qty}`, amount: qty * u.rate }];
+        return qty === 0 ? [] : [{ label: `${u.label} × ${qty}`, amount: qty * u.rate, item: u.label, qty, rate: u.rate }];
       });
     // Fixed charges (travel) only apply once something is actually being booked.
-    const fixed = items.length > 0 ? p.units.filter((u) => u.required).map((u) => ({ label: u.label, amount: u.rate })) : [];
+    const fixed = items.length > 0 ? p.units.filter((u) => u.required).map((u) => ({ label: u.label, amount: u.rate, item: u.label, qty: 1, rate: u.rate })) : [];
     lines = [...items, ...fixed];
   } else if (p.kind === "tiers") {
     const tier = p.tiers.find((t) => t.id === selection.tierId) ?? p.tiers[0];
-    lines = [{ label: `${service.title} — ${tier.label}`, amount: tier.min, max: tier.max }];
+    const label = `${service.title} — ${tier.label}`;
+    lines = [{ label, amount: tier.min, max: tier.max, item: `${label}: ${tier.description}`, qty: 1, rate: tier.min }];
   }
 
   if (p.kind === "custom") return { service, lines, total: null, totalMax: null };

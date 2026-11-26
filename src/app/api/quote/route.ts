@@ -1,6 +1,7 @@
-import { NextRequest, NextResponse } from "next/server";
-import { getTransporter, inboxAddress, isValidEmail } from "@/lib/mailer";
-import { estimateQuote, formatINR, formatRange } from "@/data/services";
+import { NextRequest, NextResponse, after } from "next/server";
+import { isValidEmail, notifyNewRequest } from "@/lib/mailer";
+import { createRequest, isRateLimited } from "@/lib/requestsStore";
+import { estimateQuote, formatINR } from "@/data/services";
 
 interface QuoteRequest {
   name?: string;
@@ -64,47 +65,37 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Add at least one item — how many photos or reels you need." }, { status: 400 });
   }
 
-  const totalText =
-    estimate.total == null ? "Quote on request" : formatRange(estimate.total, estimate.totalMax ?? undefined);
-
-  const text = [
-    `New booking request from ${name}${brand ? ` (${brand})` : ""}`,
-    "",
-    `Shoot:     ${estimate.service.title}`,
-    `Date:      ${date || "not decided yet"}${timing ? ` — ${timing}` : ""}`,
-    `Location:  ${location || "—"}`,
-    `Budget:    ${budget || "—"}`,
-    "",
-    "Estimate shown to the client:",
-    ...estimate.lines.map((l) => `  ${l.label.padEnd(44)} ${formatRange(l.amount, l.max)}`),
-    `  ${"TOTAL".padEnd(44)} ${totalText}`,
-    "",
-    "Requirement:",
-    details || "—",
-    "",
-    `References: ${references || "—"}`,
-    "",
-    "Contact:",
-    `  Email:     ${email}`,
-    `  Phone:     ${phone || "—"}`,
-    `  Instagram: ${instagram ? `@${instagram} — https://instagram.com/${instagram}` : "—"}`,
-    "",
-    "Reply to this email to answer them directly.",
-  ].join("\n");
-
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "";
   try {
-    await getTransporter().sendMail({
-      from: `"HexoFrames Bookings" <${process.env.GMAIL_USER}>`,
-      to: inboxAddress(),
-      replyTo: email,
-      subject: `Booking request: ${estimate.service.title} — ${brand || name}${date ? ` (${date})` : ""}`,
-      text,
+    if (await isRateLimited(ip)) {
+      return NextResponse.json({ error: "Too many requests — try again later, or DM me on Instagram." }, { status: 429 });
+    }
+    const saved = await createRequest({
+      kind: "booking",
+      name,
+      brand: brand || undefined,
+      email,
+      phone: phone || undefined,
+      instagram: instagram || undefined,
+      serviceId: estimate.service.id,
+      serviceTitle: estimate.service.title,
+      date: date || undefined,
+      timing: timing || undefined,
+      location: location || undefined,
+      budget: budget || undefined,
+      references: references || undefined,
+      details: details || undefined,
+      items: estimate.lines,
+      total: estimate.total,
+      totalMax: estimate.totalMax,
     });
+    // Email alert runs after the response is sent, so the visitor never waits on Gmail.
+    after(() => notifyNewRequest(saved, `${request.nextUrl.origin}/admin/requests?id=${saved.id}`));
   } catch (error) {
-    console.error("Quote request send failed:", error);
+    console.error("Saving booking request failed:", error);
     return NextResponse.json(
       { error: "Couldn't send that right now — DM me on Instagram instead and paste your details." },
-      { status: 502 },
+      { status: 503 },
     );
   }
 

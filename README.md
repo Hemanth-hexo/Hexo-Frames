@@ -41,6 +41,8 @@ Opens at `http://localhost:3000`.
 
 Connected to Vercel (and, for now, Netlify) via this GitHub repo — every push to `main` deploys automatically.
 
+Booking requests and contact messages are saved to **Upstash Redis** (Vercel → Storage → Upstash for Redis, connected to this project — it adds `KV_REST_API_URL` / `KV_REST_API_TOKEN`) and show up in `/admin/requests`. Gmail is only used for a short "new request" alert, so if it fails nothing is lost. Locally, without those variables, requests are saved to `.data/requests.json` instead.
+
 Secrets (admin password, Gmail app password, GitHub token…) live in the Vercel dashboard under Settings → Environment Variables, never in the repo. `.vercelignore` keeps `.env*`, RAW originals and old folders out of CLI deploys.
 
 ```bash

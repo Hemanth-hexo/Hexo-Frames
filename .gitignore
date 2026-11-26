@@ -51,3 +51,6 @@ next-env.d.ts
 *.ARW
 *.TIF
 *.tif
+
+# local dev store for booking requests (production uses Upstash Redis)
+/.data

@@ -10,3 +10,4 @@ originals/
 _archive/
 legacy-static-site/
 .venv/
+.data/

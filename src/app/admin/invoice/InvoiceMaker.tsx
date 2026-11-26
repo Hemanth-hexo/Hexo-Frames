@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { services, formatINR, formatRange, CONTACT_EMAIL, INSTAGRAM_HANDLE } from "@/data/services";
+import type { ClientRequest } from "@/lib/requestsStore";
 
 interface LineItem {
   id: string;
@@ -87,6 +88,20 @@ function blankInvoice(n: number): Invoice {
   };
 }
 
+function invoiceFromRequest(req: ClientRequest, n: number): Invoice {
+  const base = blankInvoice(n);
+  const items = (req.items ?? []).map((it) => ({ id: uid(), description: it.item, qty: it.qty, rate: it.rate }));
+  return {
+    ...base,
+    clientName: req.name,
+    clientCompany: req.brand ?? "",
+    clientEmail: req.email,
+    clientPhone: req.phone ?? "",
+    clientAddress: req.location ?? "",
+    items: items.length > 0 ? items : base.items,
+  };
+}
+
 function readJSON<T>(key: string): T | null {
   try {
     const raw = localStorage.getItem(key);
@@ -107,15 +122,31 @@ const field =
   "w-full bg-transparent border-b border-fg/25 focus:border-cyan pb-1.5 text-fg placeholder:text-fg/35 font-mono text-sm focus:outline-none transition-colors";
 const label = "font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted block mb-1.5";
 
-export default function InvoiceMaker() {
+export default function InvoiceMaker({ prefill }: { prefill?: ClientRequest | null }) {
   // Rendered client-only (see InvoiceMakerClient), so saved state can be read
   // straight from localStorage in the initializers without a hydration mismatch.
-  const [counter, setCounter] = useState(() => readJSON<number>(COUNTER_KEY) ?? 1);
+  // Work out the starting invoice once. Coming from "Make invoice" on a request
+  // replaces the draft with that client's details — and takes the next invoice
+  // number if the current draft was already in use.
+  const [initial] = useState(() => {
+    const stored = readJSON<number>(COUNTER_KEY) ?? 1;
+    const draft = readJSON<Invoice>(DRAFT_KEY);
+    if (!prefill) return { counter: stored, invoice: draft ?? blankInvoice(stored) };
+    const draftInUse = !!draft && (!!draft.clientName || draft.items.some((i) => i.description || i.rate));
+    const n = draftInUse ? stored + 1 : stored;
+    return { counter: n, invoice: invoiceFromRequest(prefill, n) };
+  });
+  const [counter, setCounter] = useState(initial.counter);
   const [business, setBusiness] = useState<Business>(() => ({ ...defaultBusiness, ...(readJSON<Business>(BUSINESS_KEY) ?? {}) }));
-  const [inv, setInv] = useState<Invoice>(() => readJSON<Invoice>(DRAFT_KEY) ?? blankInvoice(readJSON<number>(COUNTER_KEY) ?? 1));
+  const [inv, setInv] = useState<Invoice>(initial.invoice);
   const [showBusiness, setShowBusiness] = useState(false);
 
   useEffect(() => writeJSON(DRAFT_KEY, inv), [inv]);
+  useEffect(() => writeJSON(COUNTER_KEY, counter), [counter]);
+  // Drop ?from= from the address bar so a reload doesn't overwrite your edits.
+  useEffect(() => {
+    if (prefill) window.history.replaceState(null, "", "/admin/invoice");
+  }, [prefill]);
   useEffect(() => writeJSON(BUSINESS_KEY, business), [business]);
 
   const set = <K extends keyof Invoice>(key: K, value: Invoice[K]) => setInv((cur) => ({ ...cur, [key]: value }));
